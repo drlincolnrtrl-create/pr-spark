@@ -4,13 +4,19 @@ import process from "node:process";
 import { createContributionBrief, createContributionData } from "../src/index.js";
 
 const args = process.argv.slice(2);
+if (args[0] === "--version" || args[0] === "-v") {
+  const manifest = new URL("../package.json", import.meta.url);
+  console.log(JSON.parse(fs.readFileSync(manifest, "utf8")).version);
+  process.exit(0);
+}
+
 const valueAfter = (flag) => {
   const index = args.indexOf(flag);
   return index === -1 ? undefined : args[index + 1];
 };
 
 if (args.includes("--help") || args.includes("-h")) {
-  console.log(`PR Spark ⚡\n\nUsage:\n  pr-spark --title "Fix empty search results" [--body issue.md] [--number 42] [--format json]\n\nOptions:\n  --title   Issue title (required)\n  --body    Path to a text or Markdown issue body\n  --number  Issue number for the PR template\n  --format  Output format: markdown (default) or json\n  --help    Show this message`);
+  console.log(`PR Spark ⚡\n\nUsage:\n  pr-spark --title "Fix empty search results" [--body issue.md] [--number 42] [--format json]\n\nOptions:\n  --title   Issue title (required)\n  --body    Path to a text or Markdown issue body\n  --number  Issue number for the PR template\n  --format  Output format: markdown (default) or json\n  --version, -v  Print the installed version\n  --help    Show this message`);
   process.exit(0);
 }
 

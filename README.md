@@ -25,6 +25,12 @@ cd pr-spark
 node bin/pr-spark.js --title "Fix empty search results" --number 42
 ```
 
+Check the installed version without providing a title or an issue body:
+
+```bash
+node bin/pr-spark.js --version  # or -v
+```
+
 For a richer brief, point it at an exported issue body:
 
 ```bash
